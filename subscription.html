@@ -1,0 +1,363 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Start Your Subscription - DigitalBoost</title>
+    
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top glass-nav">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <img src="images/logoF.png" alt="Logo" style="height: 110px; width: auto;" class="me-2" />
+            </a>
+            
+            <div class="d-flex align-items-center order-lg-3">
+                <!-- Theme Toggle -->
+                <button class="btn btn-outline-secondary me-3 theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                    <i class="bi bi-sun-fill" id="lightIcon"></i>
+                    <i class="bi bi-moon-fill d-none" id="darkIcon"></i>
+                </button>
+                
+                <!-- CTA Button -->
+                <a href="login.html" class="btn btn-outline-primary me-2">Login</a>
+                <a href="signup.html" class="btn btn-primary me-3">Signup</a>
+                
+                <!-- Mobile Toggle -->
+                <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+            </div>
+            
+            <div class="collapse navbar-collapse order-lg-2" id="navbarNav">
+                <ul class="navbar-nav mx-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="about.html">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="pricing.html">Pricing</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="contact.html">Contact</a>
+                    </li>
+                </ul>
+                
+                <!-- Mobile CTA -->
+                <div class="d-lg-none mt-3">
+                    <a href="subscription.html" class="btn btn-gradient w-100">Get Started</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="py-5" style="margin-top: 80px; background: linear-gradient(135deg, var(--bg-secondary) 0%, var(--bg-primary) 50%, var(--bg-secondary) 100%);">
+        <div class="container">
+            <div class="text-center">
+                <div class="section-badge mb-3">
+                    <i class="bi bi-rocket me-2"></i>
+                    <span>Start Your Journey</span>
+                </div>
+                <h1 class="display-4 fw-bold mb-4">
+                    Start Your <span class="gradient-text">Subscription</span>
+                </h1>
+                <p class="lead text-muted mx-auto" style="max-width: 600px;">
+                    Choose your plan and get started with professional digital marketing services. 
+                    Cancel anytime, upgrade or downgrade as needed.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Content -->
+    <section class="py-5">
+        <div class="container">
+            <div class="row g-5">
+                <!-- Plan Selection -->
+                <div class="col-lg-6">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-4">Select Your Plan</h5>
+                        
+                        <div class="mb-3">
+                            <input type="radio" class="btn-check" name="plan" id="starter" value="starter" autocomplete="off">
+                            <label class="btn btn-outline-primary w-100 p-3 text-start" for="starter">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Starter Plan</h6>
+                                        <small class="text-muted">Perfect for small businesses getting started</small>
+                                    </div>
+                                    <div class="text-primary fw-bold">$999/mo</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <input type="radio" class="btn-check" name="plan" id="professional" value="professional" autocomplete="off" checked>
+                            <label class="btn btn-outline-primary w-100 p-3 text-start" for="professional">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Professional Plan <span class="badge bg-primary ms-2">Popular</span></h6>
+                                        <small class="text-muted">Ideal for growing businesses</small>
+                                    </div>
+                                    <div class="text-primary fw-bold">$2,499/mo</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <input type="radio" class="btn-check" name="plan" id="enterprise" value="enterprise" autocomplete="off">
+                            <label class="btn btn-outline-primary w-100 p-3 text-start" for="enterprise">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <div>
+                                        <h6 class="mb-1">Enterprise Plan</h6>
+                                        <small class="text-muted">For large businesses with complex needs</small>
+                                    </div>
+                                    <div class="text-primary fw-bold">$4,999/mo</div>
+                                </div>
+                            </label>
+                        </div>
+                        
+                        <!-- Billing Options -->
+                        <h6 class="fw-bold mb-3">Billing Cycle</h6>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <input type="radio" class="btn-check" name="billing" id="monthly" value="monthly" autocomplete="off" checked>
+                                <label class="btn btn-outline-secondary w-100" for="monthly">
+                                    Monthly
+                                </label>
+                            </div>
+                            <div class="col-md-6">
+                                <input type="radio" class="btn-check" name="billing" id="annually" value="annually" autocomplete="off">
+                                <label class="btn btn-outline-secondary w-100 position-relative" for="annually">
+                                    Annually
+                                    <span class="badge bg-success position-absolute top-0 start-100 translate-middle">
+                                        Save 20%
+                                    </span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Subscription Form -->
+                <div class="col-lg-6">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-4">Your Information</h5>
+                        <form id="subscriptionForm">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="firstName" class="form-label">First Name</label>
+                                    <input type="text" class="form-control" id="firstName" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="lastName" class="form-label">Last Name</label>
+                                    <input type="text" class="form-control" id="lastName" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="email" class="form-label">Email Address</label>
+                                    <input type="email" class="form-control" id="email" required>
+                                </div>
+                                <div class="col-12">
+                                    <label for="company" class="form-label">Company Name</label>
+                                    <input type="text" class="form-control" id="company" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="phone" class="form-label">Phone Number</label>
+                                    <input type="tel" class="form-control" id="phone" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="website" class="form-label">Website (Optional)</label>
+                                    <input type="url" class="form-control" id="website">
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <!-- Order Summary -->
+                        <div class="mt-4 p-3 bg-light rounded">
+                            <h6 class="fw-bold mb-3">Order Summary</h6>
+                            <div class="d-flex justify-content-between mb-2">
+                                <span id="selectedPlan">Professional Plan</span>
+                                <span id="planPrice">$2,499.00</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-2" id="discountRow" style="display: none !important;">
+                                <span>Annual Discount (20%)</span>
+                                <span id="discountAmount" class="text-success">-$0.00</span>
+                            </div>
+                            <hr>
+                            <div class="d-flex justify-content-between fw-bold">
+                                <span id="billingPeriod">Monthly Total</span>
+                                <span id="totalPrice">$2,499.00</span>
+                            </div>
+                        </div>
+
+                        <button type="button" class="btn btn-gradient w-100 mt-4" onclick="startSubscription()">
+                            Start Subscription
+                        </button>
+
+                        <div class="text-center mt-3">
+                            <small class="text-muted">
+                                <i class="bi bi-shield-check me-1"></i>
+                                Your information is secure and encrypted. You can cancel anytime.
+                            </small>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer-modern py-5 mt-5">
+        <div class="container">
+            <div class="row gy-4 gx-5">
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">SERVICES</h6>
+                    <ul class="footer-list">
+                        <li><a href="services.html">Content Marketing</a></li>
+                        <li><a href="services.html">Data Analytics</a></li>
+                        <li><a href="services.html">Audience Targeting</a></li>
+                        <li><a href="services.html">Social Media Marketing</a></li>
+                        <li><a href="services.html">SEO Optimization</a></li>
+                        <li><a href="services.html">Performance Optimization</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">COMPANY</h6>
+                    <ul class="footer-list">
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="#">Careers</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                        <li><a href="#">Terms</a></li>
+                        <li><a href="#">Privacy</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">RESOURCES</h6>
+                    <ul class="footer-list">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Documentation</a></li>
+                        <li><a href="#">Community</a></li>
+                        <li><a href="#">Events</a></li>
+                        <li><a href="#">Guides</a></li>
+                    </ul>
+                </div>
+                <div class="col-6 col-md-3 col-lg-3">
+                    <h6 class="footer-heading">GUIDES</h6>
+                    <ul class="footer-list">
+                        <li><a href="#">Digital Marketing Guide</a></li>
+                        <li><a href="#">SEO Best Practices</a></li>
+                        <li><a href="#">Content Strategy</a></li>
+                        <li><a href="#">Analytics & Reporting</a></li>
+                        <li><a href="#">Automation Tools</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-lg-3">
+                    <h6 class="footer-heading">FOLLOW US</h6>
+                    <div class="footer-social d-flex gap-3 mt-2">
+                        <a href="#" class="footer-social-icon" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                        <a href="#" class="footer-social-icon" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <hr class="footer-divider my-4">
+            <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+                <div class="footer-copyright mb-2 mb-md-0">
+                    &copy; 2024 DigitalBoost Agency. All rights reserved.
+                </div>
+                <div class="footer-legal">
+                    <a href="#" class="me-3">Terms of Use</a>
+                    <a href="#">Privacy Policy</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Custom JS -->
+    <script src="script.js"></script>
+    <script>
+        function startSubscription() {
+            // Get form data
+            const formData = new FormData(document.getElementById('subscriptionForm'));
+            const selectedPlan = document.querySelector('input[name="plan"]:checked').value;
+            const selectedBilling = document.querySelector('input[name="billing"]:checked').value;
+            
+            // Simulate subscription process
+            alert('Thank you for subscribing! We will contact you within 24 hours to get started with your ' + selectedPlan + ' plan.');
+            
+            // In a real application, this would process the payment and create the subscription
+            console.log('Subscription started:', {
+                plan: selectedPlan,
+                billing: selectedBilling,
+                userData: Object.fromEntries(formData)
+            });
+        }
+        
+        // Update pricing based on plan selection
+        document.querySelectorAll('input[name="plan"]').forEach(radio => {
+            radio.addEventListener('change', updatePricing);
+        });
+        
+        document.querySelectorAll('input[name="billing"]').forEach(radio => {
+            radio.addEventListener('change', updatePricing);
+        });
+        
+        function updatePricing() {
+            const selectedPlan = document.querySelector('input[name="plan"]:checked').value;
+            const selectedBilling = document.querySelector('input[name="billing"]:checked').value;
+            
+            const prices = {
+                starter: 999,
+                professional: 2499,
+                enterprise: 4999
+            };
+            
+            const planNames = {
+                starter: 'Starter Plan',
+                professional: 'Professional Plan',
+                enterprise: 'Enterprise Plan'
+            };
+            
+            let price = prices[selectedPlan];
+            let total = price;
+            
+            document.getElementById('selectedPlan').textContent = planNames[selectedPlan];
+            document.getElementById('planPrice').textContent = '$' + price.toLocaleString() + '.00';
+            
+            if (selectedBilling === 'annually') {
+                const discount = price * 0.2;
+                total = price * 0.8;
+                document.getElementById('discountRow').style.display = 'flex';
+                document.getElementById('discountAmount').textContent = '-$' + discount.toLocaleString() + '.00';
+                document.getElementById('billingPeriod').textContent = 'Annual Total';
+                document.getElementById('totalPrice').textContent = '$' + total.toLocaleString() + '.00';
+            } else {
+                document.getElementById('discountRow').style.display = 'none';
+                document.getElementById('billingPeriod').textContent = 'Monthly Total';
+                document.getElementById('totalPrice').textContent = '$' + total.toLocaleString() + '.00';
+            }
+        }
+    </script>
+</body>
+</html>
