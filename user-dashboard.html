@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>User Dashboard - DigitalBoost</title>
+    <title>User Dashboard - Cloud Mind</title>
     <meta name="description" content="User dashboard for managing your digital marketing campaigns and tracking performance.">
     
     <!-- Bootstrap CSS -->
@@ -192,33 +192,142 @@
                 </div>
                 <div class="col-lg-4">
                     <div class="glass-card p-4">
-                        <h5 class="fw-bold mb-4">Your Plan</h5>
-                        <div class="text-center mb-4">
-                            <div class="bg-gradient-primary text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
-                                <i class="bi bi-star-fill fs-4"></i>
-                            </div>
-                            <h6 class="fw-bold">Pro Plan</h6>
-                            <p class="text-muted small mb-3">Perfect for growing businesses</p>
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-credit-card me-2"></i>My Subscription</h5>
+                            <button class="btn btn-outline-secondary btn-sm" onclick="refreshSubscriptionData()">
+                                <i class="bi bi-arrow-clockwise"></i>
+                            </button>
                         </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="small">Campaigns Used</span>
-                                <span class="small fw-bold">8/15</span>
-                            </div>
-                            <div class="progress" style="height: 6px;">
-                                <div class="progress-bar" style="width: 53%; background: var(--brand-gradient);"></div>
-                            </div>
-                        </div>
-                        <div class="mb-3">
-                            <div class="d-flex justify-content-between align-items-center mb-2">
-                                <span class="small">API Calls</span>
-                                <span class="small fw-bold">2.4K/5K</span>
-                            </div>
-                            <div class="progress" style="height: 6px;">
-                                <div class="progress-bar" style="width: 48%; background: var(--brand-gradient);"></div>
+                        
+                        <!-- No Subscription State (Default for fresh start) -->
+                        <div id="noSubscriptionState" class="text-center py-4">
+                            <i class="bi bi-box display-4 text-muted mb-3"></i>
+                            <h6 class="text-muted">No Active Subscription</h6>
+                            <p class="small text-muted mb-4">You haven't purchased any package yet. Choose a plan to get started with our digital marketing services.</p>
+                            <div class="d-grid gap-2">
+                                <a href="pricing.html" class="btn btn-primary">
+                                    <i class="bi bi-plus-circle me-2"></i>Choose a Plan
+                                </a>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="showNotification('Contact support for help choosing a plan', 'info')">
+                                    <i class="bi bi-question-circle me-1"></i>Need Help?
+                                </button>
                             </div>
                         </div>
-                        <button class="btn btn-outline-primary w-100">Upgrade Plan</button>
+                        
+                        <!-- Active Subscription State (Hidden by default) -->
+                        <div id="activeSubscriptionState" class="d-none">
+                            <div class="text-center mb-4">
+                                <div class="bg-success text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-star-fill fs-4"></i>
+                                </div>
+                                <h6 class="fw-bold" id="planName">Pro Plan</h6>
+                                <p class="text-muted small mb-0" id="planDescription">Perfect for growing businesses</p>
+                                <div class="badge bg-success mt-2" id="planStatus">Active</div>
+                            </div>
+                            
+                            <!-- Subscription Details -->
+                            <div class="subscription-details mb-4">
+                                <div class="row g-2 text-center">
+                                    <div class="col-6">
+                                        <div class="bg-light rounded p-2">
+                                            <div class="fw-bold text-primary" id="daysLeft">0</div>
+                                            <div class="small text-muted">Days Left</div>
+                                        </div>
+                                    </div>
+                                    <div class="col-6">
+                                        <div class="bg-light rounded p-2">
+                                            <div class="fw-bold text-success" id="monthlyPrice">$0</div>
+                                            <div class="small text-muted">Monthly</div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Time Progress -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="small">Subscription Progress</span>
+                                    <span class="small fw-bold" id="timeProgress">0%</span>
+                                </div>
+                                <div class="progress" style="height: 8px;">
+                                    <div class="progress-bar bg-success" id="timeProgressBar" style="width: 0%;"></div>
+                                </div>
+                                <div class="d-flex justify-content-between mt-1">
+                                    <span class="small text-muted" id="startDate">Start Date</span>
+                                    <span class="small text-muted" id="endDate">End Date</span>
+                                </div>
+                            </div>
+                            
+                            <!-- Usage Stats -->
+                            <div class="mb-3">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="small">Campaigns Used</span>
+                                    <span class="small fw-bold" id="campaignsUsed">0/0</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" id="campaignsProgressBar" style="width: 0%; background: var(--brand-gradient);"></div>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <span class="small">API Calls</span>
+                                    <span class="small fw-bold" id="apiCallsUsed">0/0</span>
+                                </div>
+                                <div class="progress" style="height: 6px;">
+                                    <div class="progress-bar" id="apiCallsProgressBar" style="width: 0%; background: var(--brand-gradient);"></div>
+                                </div>
+                            </div>
+                            
+                            <!-- Action Buttons -->
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-success" id="renewButton" onclick="renewSubscription()">
+                                    <i class="bi bi-arrow-repeat me-2"></i>Renew Subscription
+                                </button>
+                                <button class="btn btn-outline-primary" onclick="upgradeSubscription()">
+                                    <i class="bi bi-arrow-up-circle me-2"></i>Upgrade Plan
+                                </button>
+                                <button class="btn btn-outline-secondary btn-sm" onclick="viewSubscriptionDetails()">
+                                    <i class="bi bi-eye me-1"></i>View Details
+                                </button>
+                            </div>
+                            
+                            <!-- Auto-renewal Info -->
+                            <div class="mt-3 p-2 bg-light rounded">
+                                <div class="d-flex justify-content-between align-items-center">
+                                    <span class="small">Auto-renewal:</span>
+                                    <span class="small fw-bold text-success" id="autoRenewalStatus">OFF</span>
+                                </div>
+                                <button class="btn btn-link btn-sm p-0 text-decoration-none" onclick="toggleAutoRenewal()">
+                                    <i class="bi bi-gear me-1"></i>Manage
+                                </button>
+                            </div>
+                        </div>
+                        
+                        <!-- Expired Subscription State (Hidden by default) -->
+                        <div id="expiredSubscriptionState" class="d-none">
+                            <div class="text-center mb-4">
+                                <div class="bg-danger text-white rounded-circle d-inline-flex align-items-center justify-content-center mb-3" style="width: 60px; height: 60px;">
+                                    <i class="bi bi-exclamation-triangle fs-4"></i>
+                                </div>
+                                <h6 class="fw-bold text-danger">Subscription Expired</h6>
+                                <p class="text-muted small mb-0">Your subscription has ended. Renew to continue using our services.</p>
+                            </div>
+                            
+                            <div class="alert alert-warning" role="alert">
+                                <i class="bi bi-clock me-2"></i>
+                                <strong>Expired:</strong> <span id="expiredDate">--</span>
+                            </div>
+                            
+                            <div class="d-grid gap-2">
+                                <button class="btn btn-primary" onclick="renewExpiredSubscription()">
+                                    <i class="bi bi-arrow-repeat me-2"></i>Renew Now
+                                </button>
+                                <a href="pricing.html" class="btn btn-outline-primary">
+                                    <i class="bi bi-eye me-2"></i>View Plans
+                                </a>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>

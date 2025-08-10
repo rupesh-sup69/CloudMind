@@ -102,9 +102,9 @@
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
                                 <div class="text-muted small mb-1">Total Users</div>
-                                <div class="h4 fw-bold mb-0">2,847</div>
-                                <div class="text-success small">
-                                    <i class="bi bi-arrow-up"></i> +12.5%
+                                <div class="h4 fw-bold mb-0">0</div>
+                                <div class="text-muted small">
+                                    <i class="bi bi-dash"></i> No change
                                 </div>
                             </div>
                             <div class="text-primary fs-1">
@@ -118,9 +118,9 @@
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
                                 <div class="text-muted small mb-1">Active Campaigns</div>
-                                <div class="h4 fw-bold mb-0">156</div>
-                                <div class="text-success small">
-                                    <i class="bi bi-arrow-up"></i> +8.2%
+                                <div class="h4 fw-bold mb-0">0</div>
+                                <div class="text-muted small">
+                                    <i class="bi bi-dash"></i> No change
                                 </div>
                             </div>
                             <div class="text-success fs-1">
@@ -134,9 +134,9 @@
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
                                 <div class="text-muted small mb-1">Revenue</div>
-                                <div class="h4 fw-bold mb-0">$84,290</div>
-                                <div class="text-success small">
-                                    <i class="bi bi-arrow-up"></i> +15.3%
+                                <div class="h4 fw-bold mb-0">$0</div>
+                                <div class="text-muted small">
+                                    <i class="bi bi-dash"></i> No change
                                 </div>
                             </div>
                             <div class="text-warning fs-1">
@@ -150,9 +150,9 @@
                         <div class="d-flex align-items-center justify-content-between">
                             <div>
                                 <div class="text-muted small mb-1">Conversion Rate</div>
-                                <div class="h4 fw-bold mb-0">3.24%</div>
-                                <div class="text-danger small">
-                                    <i class="bi bi-arrow-down"></i> -2.1%
+                                <div class="h4 fw-bold mb-0">0%</div>
+                                <div class="text-muted small">
+                                    <i class="bi bi-dash"></i> No change
                                 </div>
                             </div>
                             <div class="text-info fs-1">
@@ -232,139 +232,210 @@
                 </div>
             </div>
 
-            <!-- Management Tables -->
+            <!-- User Purchase & Subscription Tracking -->
             <div class="row g-4 mb-4">
-                <div class="col-lg-6">
+                <div class="col-12">
                     <div class="glass-card p-4">
                         <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold mb-0">Recent Users</h5>
-                            <a href="#" class="btn btn-outline-primary btn-sm">View All</a>
+                            <h5 class="fw-bold mb-0"><i class="bi bi-credit-card me-2"></i>User Purchase & Subscription Tracking</h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-success btn-sm" onclick="exportPurchaseData()"><i class="bi bi-download me-1"></i>Export</button>
+                                <button class="btn btn-outline-primary btn-sm" onclick="refreshPurchaseData()"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Filter Controls -->
+                        <div class="row mb-4">
+                            <div class="col-md-3">
+                                <select class="form-select form-select-sm" id="packageFilter">
+                                    <option value="all">All Packages</option>
+                                    <option value="starter">Starter ($999/mo)</option>
+                                    <option value="pro">Pro ($2,499/mo)</option>
+                                    <option value="enterprise">Enterprise ($4,999/mo)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select form-select-sm" id="statusFilter">
+                                    <option value="all">All Status</option>
+                                    <option value="active">Active</option>
+                                    <option value="expired">Expired</option>
+                                    <option value="pending">Pending</option>
+                                    <option value="cancelled">Cancelled</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <input type="date" class="form-control form-control-sm" id="dateFilter" placeholder="Filter by date">
+                            </div>
+                            <div class="col-md-3">
+                                <input type="text" class="form-control form-control-sm" id="searchFilter" placeholder="Search users...">
+                            </div>
                         </div>
                         <div class="table-responsive">
-                            <table class="table table-hover">
+                            <table class="table table-hover" id="purchaseTable">
                                 <thead>
                                     <tr>
-                                        <th class="border-0 small text-muted">User</th>
-                                        <th class="border-0 small text-muted">Plan</th>
+                                        <th class="border-0 small text-muted">User Details</th>
+                                        <th class="border-0 small text-muted">Package</th>
+                                        <th class="border-0 small text-muted">Purchase Date</th>
+                                        <th class="border-0 small text-muted">Start Date</th>
+                                        <th class="border-0 small text-muted">End Date</th>
+                                        <th class="border-0 small text-muted">Duration</th>
                                         <th class="border-0 small text-muted">Status</th>
+                                        <th class="border-0 small text-muted">Revenue</th>
                                         <th class="border-0 small text-muted">Actions</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     <tr>
-                                        <td class="border-0">
-                                            <div class="d-flex align-items-center">
-                                                <div class="bg-primary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px;">
-                                                    <span class="text-white small fw-bold">JD</span>
-                                                </div>
-                                                <div>
-                                                    <div class="fw-semibold">John Doe</div>
-                                                    <div class="small text-muted">john@example.com</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="border-0">
-                                            <span class="badge bg-success">Pro</span>
-                                        </td>
-                                        <td class="border-0">
-                                            <span class="badge bg-success">Active</span>
-                                        </td>
-                                        <td class="border-0">
-                                            <button class="btn btn-outline-primary btn-sm">Manage</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="border-0">
-                                            <div class="d-flex align-items-center">
-                                                <div class="bg-secondary rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px;">
-                                                    <span class="text-white small fw-bold">SM</span>
-                                                </div>
-                                                <div>
-                                                    <div class="fw-semibold">Sarah Miller</div>
-                                                    <div class="small text-muted">sarah@company.com</div>
+                                        <td colspan="9" class="border-0 text-center py-5">
+                                            <div class="text-muted">
+                                                <i class="bi bi-inbox display-4 mb-3"></i>
+                                                <h5 class="text-muted">No Purchase Data Available</h5>
+                                                <p class="mb-0">User purchases and subscriptions will appear here once customers start subscribing to your packages.</p>
+                                                <div class="mt-3">
+                                                    <button class="btn btn-outline-primary btn-sm me-2" onclick="refreshPurchaseData()">
+                                                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
+                                                    </button>
+                                                    <button class="btn btn-outline-secondary btn-sm" onclick="showNotification('Import feature coming soon!', 'info')">
+                                                        <i class="bi bi-upload me-1"></i>Import Data
+                                                    </button>
                                                 </div>
                                             </div>
-                                        </td>
-                                        <td class="border-0">
-                                            <span class="badge bg-primary">Basic</span>
-                                        </td>
-                                        <td class="border-0">
-                                            <span class="badge bg-success">Active</span>
-                                        </td>
-                                        <td class="border-0">
-                                            <button class="btn btn-outline-primary btn-sm">Manage</button>
-                                        </td>
-                                    </tr>
-                                    <tr>
-                                        <td class="border-0">
-                                            <div class="d-flex align-items-center">
-                                                <div class="bg-warning rounded-circle d-flex align-items-center justify-content-center me-3" style="width: 32px; height: 32px;">
-                                                    <span class="text-white small fw-bold">MJ</span>
-                                                </div>
-                                                <div>
-                                                    <div class="fw-semibold">Mike Johnson</div>
-                                                    <div class="small text-muted">mike@startup.io</div>
-                                                </div>
-                                            </div>
-                                        </td>
-                                        <td class="border-0">
-                                            <span class="badge bg-warning">Enterprise</span>
-                                        </td>
-                                        <td class="border-0">
-                                            <span class="badge bg-warning">Pending</span>
-                                        </td>
-                                        <td class="border-0">
-                                            <button class="btn btn-outline-primary btn-sm">Manage</button>
                                         </td>
                                     </tr>
                                 </tbody>
                             </table>
                         </div>
+                        
+                        <!-- Pagination -->
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <div class="small text-muted">
+                                Showing 0 of 0 users
+                            </div>
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Previous</span>
+                                    </li>
+                                    <li class="page-item active">
+                                        <span class="page-link">1</span>
+                                    </li>
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Next</span>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
                     </div>
                 </div>
+            </div>
+            
+            <!-- Revenue Analytics -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-8">
+                    <div class="glass-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-graph-up me-2"></i>Revenue Analytics</h5>
+                            <div class="btn-group" role="group">
+                                <input type="radio" class="btn-check" name="revenueRange" id="revenue7d" checked>
+                                <label class="btn btn-outline-primary btn-sm" for="revenue7d">7D</label>
+                                <input type="radio" class="btn-check" name="revenueRange" id="revenue30d">
+                                <label class="btn btn-outline-primary btn-sm" for="revenue30d">30D</label>
+                                <input type="radio" class="btn-check" name="revenueRange" id="revenue1y">
+                                <label class="btn btn-outline-primary btn-sm" for="revenue1y">1Y</label>
+                            </div>
+                        </div>
+                        <div class="chart-container d-flex align-items-center justify-content-center" style="height: 200px;">
+                            <div class="text-center text-muted">
+                                <i class="bi bi-bar-chart display-4 mb-3"></i>
+                                <h6 class="text-muted">No Revenue Data</h6>
+                                <p class="small mb-0">Revenue analytics will appear here once you have active subscriptions.</p>
+                            </div>
+                        </div>
+                        <div class="row mt-4">
+                            <div class="col-4 text-center">
+                                <div class="fw-bold text-muted">$0</div>
+                                <div class="small text-muted">Total Revenue (7D)</div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="fw-bold text-muted">0</div>
+                                <div class="small text-muted">Active Subscriptions</div>
+                            </div>
+                            <div class="col-4 text-center">
+                                <div class="fw-bold text-muted">$0</div>
+                                <div class="small text-muted">Avg Revenue/User</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-4"><i class="bi bi-pie-chart me-2"></i>Package Distribution</h5>
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-pie-chart display-4 mb-3"></i>
+                            <h6 class="text-muted">No Package Data</h6>
+                            <p class="small mb-4">Package distribution will appear here once users start subscribing.</p>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small d-flex align-items-center">
+                                    <span class="badge bg-warning me-2" style="width: 12px; height: 12px;"></span>
+                                    Enterprise ($4,999/mo)
+                                </span>
+                                <span class="small fw-bold text-muted">0%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-warning" style="width: 0%;"></div>
+                            </div>
+                            <div class="small text-muted mt-1">0 users • $0/mo</div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small d-flex align-items-center">
+                                    <span class="badge bg-success me-2" style="width: 12px; height: 12px;"></span>
+                                    Pro ($2,499/mo)
+                                </span>
+                                <span class="small fw-bold text-muted">0%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-success" style="width: 0%;"></div>
+                            </div>
+                            <div class="small text-muted mt-1">0 users • $0/mo</div>
+                        </div>
+                        <div class="mb-3">
+                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                <span class="small d-flex align-items-center">
+                                    <span class="badge bg-primary me-2" style="width: 12px; height: 12px;"></span>
+                                    Starter ($999/mo)
+                                </span>
+                                <span class="small fw-bold text-muted">0%</span>
+                            </div>
+                            <div class="progress" style="height: 6px;">
+                                <div class="progress-bar bg-primary" style="width: 0%;"></div>
+                            </div>
+                            <div class="small text-muted mt-1">0 users • $0/mo</div>
+                        </div>
+                        <hr>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <span class="fw-bold">Total Monthly Revenue:</span>
+                            <span class="fw-bold text-muted">$0</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Management Tables -->
+            <div class="row g-4 mb-4">
                 <div class="col-lg-6">
                     <div class="glass-card p-4">
                         <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold mb-0">System Alerts</h5>
+                            <h5 class="fw-bold mb-0">Subscription Alerts</h5>
                             <a href="#" class="btn btn-outline-primary btn-sm">View All</a>
                         </div>
-                        <div class="list-group list-group-flush">
-                            <div class="list-group-item border-0 px-0">
-                                <div class="d-flex align-items-start">
-                                    <div class="text-warning me-3 mt-1">
-                                        <i class="bi bi-exclamation-triangle"></i>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <div class="fw-semibold">High Server Load</div>
-                                        <div class="small text-muted">CPU usage at 85% - consider scaling</div>
-                                        <div class="small text-muted">2 minutes ago</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="list-group-item border-0 px-0">
-                                <div class="d-flex align-items-start">
-                                    <div class="text-success me-3 mt-1">
-                                        <i class="bi bi-check-circle"></i>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <div class="fw-semibold">Backup Completed</div>
-                                        <div class="small text-muted">Daily backup finished successfully</div>
-                                        <div class="small text-muted">1 hour ago</div>
-                                    </div>
-                                </div>
-                            </div>
-                            <div class="list-group-item border-0 px-0">
-                                <div class="d-flex align-items-start">
-                                    <div class="text-info me-3 mt-1">
-                                        <i class="bi bi-info-circle"></i>
-                                    </div>
-                                    <div class="flex-grow-1">
-                                        <div class="fw-semibold">New Feature Available</div>
-                                        <div class="small text-muted">Advanced Analytics 2.0 is now live</div>
-                                        <div class="small text-muted">3 hours ago</div>
-                                    </div>
-                                </div>
-                            </div>
+                        <div class="text-center text-muted py-4">
+                            <i class="bi bi-bell display-4 mb-3"></i>
+                            <h6 class="text-muted">No Alerts</h6>
+                            <p class="small mb-0">Subscription alerts and notifications will appear here when there are issues or updates to track.</p>
                         </div>
                     </div>
                 </div>

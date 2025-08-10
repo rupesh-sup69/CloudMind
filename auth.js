@@ -125,15 +125,19 @@ document.addEventListener('DOMContentLoaded', function() {
             // Simulate API call
             setTimeout(() => {
                 // Reset button
-                submitBtn.innerHTML = originalText;
                 submitBtn.disabled = false;
                 
                 // Show success message (in a real app, handle actual authentication)
                 showNotification('Login successful! Redirecting...', 'success');
                 
-                // Redirect after delay
+                // Redirect based on user role
+                const email = document.getElementById('loginEmail').value;
                 setTimeout(() => {
-                    window.location.href = 'user-dashboard.html';
+                    if (email === 'admin@example.com') {
+                        window.location.href = 'admin-dashboard.html';
+                    } else {
+                        window.location.href = 'user-dashboard.html';
+                    }
                 }, 1500);
             }, 2000);
         });
