@@ -85,11 +85,26 @@ body {
   backdrop-filter: var(--glass-blur);
   border-bottom: 1px solid var(--glass-border);
   transition: all 0.3s ease;
+  padding: 0.5rem 1rem;
 }
 
 .glass-nav.scrolled {
   background: var(--glass-bg) !important;
   box-shadow: 0 2px 20px var(--shadow-medium);
+}
+
+@media (max-width: 992px) {
+  .navbar-brand img {
+    height: 80px !important;
+    width: auto;
+  }
+}
+
+@media (max-width: 576px) {
+  .navbar-brand img {
+    height: 60px !important;
+    width: auto;
+  }
 }
 
 /* Theme Toggle Styles */
@@ -200,23 +215,40 @@ body {
 
 /* Hero Section */
 .hero-section {
-  background: var(--bg-primary);
   position: relative;
+  padding-top: 120px;
+  padding-bottom: 8px; /* minimal spacing to avoid margin-collapsing */
   overflow: hidden;
-  min-height: 100vh;
-  display: flex;
-  align-items: center;
-  padding-top: 80px;
+  min-height: auto; /* content-driven height by default to avoid blank space */
+  display: block; /* simpler flow prevents tall cross-axis space */
+  align-items: initial;
+}
+
+/* Remove extra inner bottom padding from hero row */
+.hero-section .row.align-items-center.py-5 {
+  padding-bottom: 0 !important;
+}
+
+/* removed wide-screen enforced min-height to avoid gaps on zoom/minimized windows */
+
+/* Responsive Hero Section Adjustments */
+@media (max-width: 1200px) {
+  .hero-section {
+    min-height: 90vh;
+    padding-top: 100px;
+    padding-bottom: 50px;
+  }
 }
 
 .hero-background {
   position: absolute;
   top: 0;
   left: 0;
-  right: 0;
   bottom: 0;
+  width: 100%;
   overflow: hidden;
   z-index: 1;
+  pointer-events: none;
 }
 
 .gradient-orb {
@@ -422,6 +454,8 @@ body {
   border: 1px solid var(--glass-border);
   border-radius: 16px;
   transition: all 0.3s ease;
+  overflow: hidden;
+  max-width: 100%;
 }
 
 .glass-card:hover {
@@ -664,32 +698,167 @@ body {
 }
 
 /* Responsive Design */
+@media (max-width: 992px) {
+  .hero-title {
+    font-size: 3rem;
+  }
+  .hero-visual {
+    margin-top: 4rem;
+  }
+  .service-card {
+    padding: 1.5rem;
+  }
+  .footer-heading {
+    margin-top: 1rem;
+  }
+  .chart-container {
+    height: 60px;
+  }
+  .chart-bar {
+    width: 12px;
+  }
+}
+
 @media (max-width: 768px) {
   .hero-title {
     font-size: 2.5rem;
   }
-  
-  .floating-card {
-    display: none;
+  .hero-subtitle {
+    font-size: 1rem;
   }
-  
+  .stat-item {
+    text-align: center;
+  }
+  .hero-visual {
+    margin-top: 2rem;
+    position: relative;
+    display: block;
+    width: 100%;
+    max-width: 450px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .section-title {
+    font-size: 2rem;
+  }
+  .floating-card {
+    position: absolute;
+    max-width: 180px;
+  }
+  .floating-card-1 {
+    left: -10px;
+    top: 120px;
+  }
+  .floating-card-2 {
+    bottom: 40px;
+    right: -20px;
+  }
+  .floating-card-3 {
+    top: 10%;
+    left: -15px;
+  }
   .orb-1, .orb-2, .orb-3 {
     width: 200px;
     height: 200px;
   }
-  
   .stat-number {
     font-size: 1.5rem;
   }
 }
 
 @media (max-width: 576px) {
+  body {
+    font-size: 0.95rem;
+  }
+  .hero-section {
+    text-align: center;
+    padding-top: 100px;
+    min-height: auto;
+  }
   .hero-title {
     font-size: 2rem;
+    line-height: 1.2;
   }
-  
+  .hero-badge {
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .d-flex.flex-column.flex-sm-row {
+    flex-direction: column !important;
+  }
+  .d-flex.flex-column.flex-sm-row .btn {
+    width: 100%;
+    margin-bottom: 1rem;
+  }
+  .footer-modern {
+    text-align: center;
+  }
+  .footer-social {
+    justify-content: center;
+  }
   .hero-description {
     font-size: 1rem;
+  }
+  .hero-visual {
+    margin-top: 2rem;
+    transform: scale(0.9);
+  }
+  .floating-card {
+    max-width: 150px;
+    font-size: 0.75rem;
+  }
+  .floating-card-1 {
+    left: 0;
+    top: 100px;
+  }
+  .floating-card-2 {
+    bottom: 30px;
+    right: 0;
+  }
+  .floating-card-3 {
+    top: 5%;
+    left: 0;
+  }
+  .stat-item {
+    padding: 0.5rem;
+  }
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  .stat-label {
+    font-size: 0.75rem;
+  }
+}
+
+/* Extra small devices */
+@media (max-width: 400px) {
+  .hero-title {
+    font-size: 1.75rem;
+  }
+  .hero-badge {
+    font-size: 0.75rem;
+    padding: 8px 16px;
+  }
+  .hero-description {
+    font-size: 0.9rem;
+  }
+  .stat-number {
+    font-size: 1.25rem;
+  }
+  .stat-label {
+    font-size: 0.7rem;
+  }
+  .hero-visual {
+    transform: scale(0.85);
+  }
+  .floating-card {
+    max-width: 120px;
+  }
+  .chart-container {
+    height: 50px;
+  }
+  .chart-bar {
+    width: 10px;
   }
 }
 
@@ -1147,6 +1316,146 @@ html {
   .auth-background .orb-3 {
     width: 200px;
     height: 200px;
+  }
+}
+
+/* Responsive Hero Section Fixes */
+@media (max-width: 992px) {
+  .hero-section {
+    padding-top: 90px;
+    padding-bottom: 40px;
+    min-height: auto;
+    align-items: flex-start; /* avoid large empty top/bottom due to centering */
+  }
+  
+  .hero-title {
+    font-size: 2.5rem;
+  }
+  
+  .navbar-brand img {
+    height: 80px !important;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    padding-top: 80px;
+    padding-bottom: 30px;
+    min-height: auto;
+    align-items: flex-start; /* avoid vertical centering on short heights */
+  }
+  
+  .hero-title {
+    font-size: 2rem;
+  }
+  
+  .stat-number {
+    font-size: 1.5rem;
+  }
+  
+  .hero-description {
+    font-size: 1rem;
+  }
+  
+  .row.align-items-center.py-5 {
+    padding-top: 2rem !important;
+    padding-bottom: 2rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .hero-section {
+    padding-top: 70px;
+    padding-bottom: 20px;
+    min-height: auto;
+    align-items: flex-start;
+  }
+  
+  .hero-title {
+    font-size: 1.75rem;
+  }
+  
+  .navbar-brand img {
+    height: 60px !important;
+  }
+  
+  .btn-gradient, .btn-outline-primary {
+    padding: 12px 20px;
+    font-size: 0.9rem;
+  }
+  
+  .stat-item {
+    margin-bottom: 1rem;
+  }
+  
+  .row.align-items-center.py-5 {
+    padding-top: 1.5rem !important;
+    padding-bottom: 1.5rem !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero-section {
+    padding-top: 70px;
+  }
+  
+  .hero-title {
+    font-size: 1.5rem;
+  }
+  
+  .hero-badge {
+    font-size: 12px;
+    padding: 8px 16px;
+  }
+  
+  .d-flex.flex-column.flex-sm-row.gap-3 {
+    flex-direction: column !important;
+  }
+  
+  .d-flex.flex-column.flex-sm-row.gap-3 .btn {
+    width: 100%;
+    margin-bottom: 0.5rem;
+  }
+}
+
+/* Fix for navbar collapse spacing */
+@media (max-width: 992px) {
+  .navbar-collapse {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--border-primary);
+  }
+  
+  .navbar-nav {
+    text-align: center;
+  }
+  
+  .navbar-nav .nav-link {
+    padding: 12px 16px !important;
+  }
+}
+
+/* Short viewport height safety (when window is minimized vertically) */
+@media (max-height: 800px) {
+  .hero-section {
+    min-height: 70vh;
+    padding-top: 80px;
+    padding-bottom: 20px;
+    align-items: flex-start;
+  }
+}
+
+@media (max-height: 650px) {
+  .hero-section {
+    min-height: auto; /* allow content to dictate height */
+    padding-top: 70px;
+    padding-bottom: 16px;
+    align-items: flex-start;
+  }
+  /* tighten inner hero spacing */
+  .row.align-items-center.py-5 {
+    padding-top: 1rem !important;
+    padding-bottom: 1rem !important;
   }
 }
 
