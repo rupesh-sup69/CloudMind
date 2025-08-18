@@ -74,14 +74,28 @@
     <!-- Dashboard Content -->
     <main style="padding-top: 140px; min-height: 100vh; background: var(--bg-secondary);">
         <div class="container py-4">
-            <!-- Dashboard Header -->
+            <!-- Dashboard Header with Profile -->
             <div class="row mb-4">
                 <div class="col-12">
                     <div class="glass-card p-4">
                         <div class="d-flex justify-content-between align-items-center">
-                            <div>
-                                <h1 class="h3 mb-1 fw-bold">Welcome back, John!</h1>
-                                <p class="text-muted mb-0">Here's an overview of your marketing campaigns and performance.</p>
+                            <div class="d-flex align-items-center">
+                                <!-- User Profile Image -->
+                                <div class="position-relative me-4">
+                                    <img id="userProfileImage" src="https://via.placeholder.com/80x80/6366f1/ffffff?text=JD" alt="Profile" class="rounded-circle border border-3 border-primary" width="80" height="80" style="cursor: pointer;" onclick="openImageUpload()">
+                                    <button class="btn btn-primary btn-sm position-absolute bottom-0 end-0 rounded-circle" onclick="openImageUpload()" style="width: 28px; height: 28px; padding: 0;" title="Change Profile Picture">
+                                        <i class="bi bi-camera"></i>
+                                    </button>
+                                    <input type="file" id="profileImageInput" accept="image/*" style="display: none;" onchange="handleImageUpload(event)">
+                                </div>
+                                <div>
+                                    <h1 class="h3 mb-1 fw-bold">Welcome back, John!</h1>
+                                    <p class="text-muted mb-0">Here's an overview of your marketing campaigns and performance.</p>
+                                    <div class="mt-2">
+                                        <span class="badge bg-success me-2">Pro Member</span>
+                                        <span class="small text-muted">Member since Jan 2025</span>
+                                    </div>
+                                </div>
                             </div>
                             <div class="d-flex gap-2">
                                 <button class="btn btn-outline-primary">
@@ -164,38 +178,14 @@
                 </div>
             </div>
 
-            <!-- Performance Chart & Plan Info -->
+            <!-- My Subscription (Prominent Section) -->
             <div class="row g-4 mb-4">
-                <div class="col-lg-8">
-                    <div class="glass-card p-4">
+                <div class="col-12">
+                    <div class="glass-card p-5 border-3 border-primary" style="background: linear-gradient(135deg, var(--glass-bg), rgba(99, 102, 241, 0.05)); box-shadow: 0 12px 40px rgba(99, 102, 241, 0.15);">
                         <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold mb-0">Campaign Performance</h5>
-                            <div class="btn-group" role="group">
-                                <input type="radio" class="btn-check" name="userTimeRange" id="userWeek" checked>
-                                <label class="btn btn-outline-primary btn-sm" for="userWeek">7D</label>
-                                <input type="radio" class="btn-check" name="userTimeRange" id="userMonth">
-                                <label class="btn btn-outline-primary btn-sm" for="userMonth">30D</label>
-                                <input type="radio" class="btn-check" name="userTimeRange" id="userYear">
-                                <label class="btn btn-outline-primary btn-sm" for="userYear">3M</label>
-                            </div>
-                        </div>
-                        <div class="chart-container d-flex align-items-end justify-content-center gap-2" style="height: 200px;">
-                            <div class="chart-bar" style="height: 35%; background: var(--brand-gradient);"></div>
-                            <div class="chart-bar" style="height: 55%; background: var(--brand-gradient);"></div>
-                            <div class="chart-bar" style="height: 45%; background: var(--brand-gradient);"></div>
-                            <div class="chart-bar" style="height: 70%; background: var(--brand-gradient);"></div>
-                            <div class="chart-bar" style="height: 85%; background: var(--brand-gradient);"></div>
-                            <div class="chart-bar" style="height: 65%; background: var(--brand-gradient);"></div>
-                            <div class="chart-bar" style="height: 90%; background: var(--brand-gradient);"></div>
-                        </div>
-                    </div>
-                </div>
-                <div class="col-lg-4">
-                    <div class="glass-card p-4">
-                        <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold mb-0"><i class="bi bi-credit-card me-2"></i>My Subscription</h5>
-                            <button class="btn btn-outline-secondary btn-sm" onclick="refreshSubscriptionData()">
-                                <i class="bi bi-arrow-clockwise"></i>
+                            <h3 class="fw-bold mb-0 text-primary"><i class="bi bi-star-fill me-3"></i>My Subscription</h3>
+                            <button class="btn btn-outline-primary" onclick="refreshSubscriptionData()">
+                                <i class="bi bi-arrow-clockwise me-2"></i>Refresh
                             </button>
                         </div>
                         
@@ -332,9 +322,33 @@
                 </div>
             </div>
 
-            <!-- Recent Campaigns & Quick Actions -->
+            <!-- Performance Chart & Recent Campaigns -->
             <div class="row g-4 mb-4">
-                <div class="col-lg-8">
+                <div class="col-lg-6">
+                    <div class="glass-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0">Campaign Performance</h5>
+                            <div class="btn-group" role="group">
+                                <input type="radio" class="btn-check" name="userTimeRange" id="userWeek" checked>
+                                <label class="btn btn-outline-primary btn-sm" for="userWeek">7D</label>
+                                <input type="radio" class="btn-check" name="userTimeRange" id="userMonth">
+                                <label class="btn btn-outline-primary btn-sm" for="userMonth">30D</label>
+                                <input type="radio" class="btn-check" name="userTimeRange" id="userYear">
+                                <label class="btn btn-outline-primary btn-sm" for="userYear">3M</label>
+                            </div>
+                        </div>
+                        <div class="chart-container d-flex align-items-end justify-content-center gap-2" style="height: 200px;">
+                            <div class="chart-bar" style="height: 35%; background: var(--brand-gradient);"></div>
+                            <div class="chart-bar" style="height: 55%; background: var(--brand-gradient);"></div>
+                            <div class="chart-bar" style="height: 45%; background: var(--brand-gradient);"></div>
+                            <div class="chart-bar" style="height: 70%; background: var(--brand-gradient);"></div>
+                            <div class="chart-bar" style="height: 85%; background: var(--brand-gradient);"></div>
+                            <div class="chart-bar" style="height: 65%; background: var(--brand-gradient);"></div>
+                            <div class="chart-bar" style="height: 90%; background: var(--brand-gradient);"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-6">
                     <div class="glass-card p-4">
                         <div class="d-flex justify-content-between align-items-center mb-4">
                             <h5 class="fw-bold mb-0">Recent Campaigns</h5>
@@ -435,30 +449,49 @@
                         </div>
                     </div>
                 </div>
-                <div class="col-lg-4">
-                    <div class="glass-card p-4">
-                        <h5 class="fw-bold mb-4">Quick Actions</h5>
-                        <div class="d-grid gap-3">
-                            <button class="btn btn-gradient">
-                                <i class="bi bi-plus-circle me-2"></i>Create New Campaign
-                            </button>
-                            <button class="btn btn-outline-primary">
-                                <i class="bi bi-pencil-square me-2"></i>Content Creator
-                            </button>
-                            <button class="btn btn-outline-primary">
-                                <i class="bi bi-graph-up me-2"></i>Analytics Report
-                            </button>
-                            <button class="btn btn-outline-primary">
-                                <i class="bi bi-people me-2"></i>Audience Insights
-                            </button>
-                            <button class="btn btn-outline-primary">
-                                <i class="bi bi-calendar-event me-2"></i>Schedule Posts
-                            </button>
-                        </div>
-                        
-                        <hr class="my-4">
-                        
-                        <h6 class="fw-bold mb-3">Recent Activity</h6>
+            </div>
+        </div>
+    </main>
+
+    <!-- Profile Image Upload Modal -->
+    <div class="modal fade" id="profileImageModal" tabindex="-1" aria-labelledby="profileImageModalLabel" aria-hidden="true">
+        <div class="modal-dialog modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title" id="profileImageModalLabel">
+                        <i class="bi bi-camera me-2"></i>Update Profile Picture
+                    </h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div class="mb-4">
+                        <img id="previewImage" src="https://via.placeholder.com/150x150/6366f1/ffffff?text=JD" alt="Preview" class="rounded-circle border border-3 border-primary" width="150" height="150">
+                    </div>
+                    <div class="mb-3">
+                        <label for="imageUploadInput" class="form-label">Choose a new profile picture</label>
+                        <input type="file" class="form-control" id="imageUploadInput" accept="image/*" onchange="previewImageUpload(event)">
+                    </div>
+                    <div class="text-muted small">
+                        <i class="bi bi-info-circle me-1"></i>
+                        Supported formats: JPG, PNG, GIF (Max 5MB)
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="saveProfileImage()">
+                        <i class="bi bi-check me-2"></i>Save Changes
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-modern py-5 mt-5">
+        <div class="container">
+            <div class="row gy-4 gx-5">
+                <div class="col-6 col-md-3 col-lg-2">
+                    <h6 class="footer-heading">SERVICES</h6>
                         <div class="list-group list-group-flush">
                             <div class="list-group-item border-0 px-0 py-2">
                                 <div class="d-flex align-items-start">
@@ -493,9 +526,19 @@
                                     </div>
                                 </div>
                             </div>
+                            <div class="list-group-item border-0 px-0 py-2">
+                                <div class="d-flex align-items-start">
+                                    <div class="text-warning me-3 mt-1">
+                                        <i class="bi bi-person-plus"></i>
+                                    </div>
+                                    <div class="flex-grow-1">
+                                        <div class="small fw-semibold">Profile Updated</div>
+                                        <div class="small text-muted">Profile image changed successfully</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
-                </div>
             </div>
         </div>
     </main>

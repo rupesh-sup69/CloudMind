@@ -415,6 +415,339 @@ function hideTooltip() {
     }
 }
 
+// === NEW USER MANAGEMENT FUNCTIONALITY ===
+
+// User management functions
+function exportUserData() {
+    const data = [
+        ['Name', 'Email', 'Registration Date', 'Subscription Status', 'Last Activity'],
+        ['John Doe', 'john.doe@example.com', '2025-01-15', 'Pro Plan', '2 hours ago'],
+        ['Sarah Miller', 'sarah.m@company.com', '2025-01-14', 'Enterprise', '1 day ago'],
+        ['Mike Johnson', 'mike.j@startup.io', '2025-01-13', 'No Subscription', '3 days ago']
+    ];
+    
+    const csvContent = data.map(row => row.join(',')).join('\n');
+    const blob = new Blob([csvContent], { type: 'text/csv' });
+    const url = window.URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'user_data_' + new Date().toISOString().split('T')[0] + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    window.URL.revokeObjectURL(url);
+    
+    showNotification('User data exported successfully!', 'success');
+}
+
+function refreshUserData() {
+    showNotification('Refreshing user data...', 'info');
+    setTimeout(() => {
+        showNotification('User data refreshed successfully!', 'success');
+    }, 1500);
+}
+
+function addNewUser() {
+    const name = prompt('Enter user name:');
+    const email = prompt('Enter user email:');
+    
+    if (name && email) {
+        showNotification(`Adding new user: ${name}`, 'info');
+        setTimeout(() => {
+            showNotification(`User ${name} added successfully!`, 'success');
+        }, 1000);
+    }
+}
+
+function viewUser(userId) {
+    showNotification(`Loading user details for ${userId}...`, 'info');
+    setTimeout(() => {
+        alert(`User Details for ${userId}:\n\n• Registration Date\n• Subscription History\n• Payment Methods\n• Activity Log\n• Support Tickets`);
+    }, 500);
+}
+
+function editUser(userId) {
+    showNotification(`Opening user editor for ${userId}...`, 'info');
+    setTimeout(() => {
+        const action = confirm(`Edit user ${userId}?\n\nOptions:\n• Update profile\n• Change subscription\n• Modify permissions\n• Reset password\n\nProceed?`);
+        if (action) {
+            showNotification(`User ${userId} updated successfully`, 'success');
+        }
+    }, 500);
+}
+
+function deleteUser(userId) {
+    const confirmed = confirm(`Are you sure you want to delete user ${userId}?\n\nThis action cannot be undone and will remove all user data.`);
+    
+    if (confirmed) {
+        showNotification(`Deleting user ${userId}...`, 'warning');
+        setTimeout(() => {
+            showNotification(`User ${userId} deleted successfully`, 'success');
+        }, 1000);
+    }
+}
+
+// === MESSAGE MANAGEMENT FUNCTIONALITY ===
+
+// Sample messages data
+const sampleMessages = [
+    {
+        id: 'MSG001',
+        user: { name: 'Alex Brown', email: 'alex.brown@email.com', avatar: 'AB' },
+        subject: 'Issues with Pro Plan Features',
+        message: 'Hi, I\'m having trouble accessing the advanced analytics features in my Pro plan. Could you please help me resolve this issue?',
+        timestamp: '2 hours ago',
+        status: 'unread',
+        priority: 'high'
+    },
+    {
+        id: 'MSG002',
+        user: { name: 'Lisa Wilson', email: 'lisa.w@business.com', avatar: 'LW' },
+        subject: 'Billing Question - Enterprise Plan',
+        message: 'I need clarification on the Enterprise plan billing cycle. When exactly will my next payment be processed?',
+        timestamp: '4 hours ago',
+        status: 'unread',
+        priority: 'high'
+    },
+    {
+        id: 'MSG003',
+        user: { name: 'Robert Park', email: 'robert.park@tech.com', avatar: 'RP' },
+        subject: 'Feature Request - API Integration',
+        message: 'Would it be possible to add webhook support for real-time campaign updates? This would greatly improve our workflow.',
+        timestamp: '1 day ago',
+        status: 'replied',
+        priority: 'medium'
+    }
+];
+
+function populateMessages() {
+    const messagesList = document.getElementById('messagesList');
+    if (!messagesList) return;
+    
+    messagesList.innerHTML = '';
+    
+    sampleMessages.forEach(msg => {
+        const statusBadge = msg.status === 'unread' ? 'bg-danger' : 
+                           msg.status === 'replied' ? 'bg-success' : 'bg-secondary';
+        const statusText = msg.status === 'unread' ? 'New' : 
+                          msg.status === 'replied' ? 'Replied' : 'Read';
+        
+        const messageItem = document.createElement('div');
+        messageItem.className = 'message-item p-3 mb-3 border rounded';
+        messageItem.setAttribute('data-status', msg.status);
+        
+        messageItem.innerHTML = `
+            <div class="d-flex align-items-start">
+                <img src="https://via.placeholder.com/40x40/6366f1/ffffff?text=${msg.user.avatar}" alt="User" class="rounded-circle me-3" width="40" height="40">
+                <div class="flex-grow-1">
+                    <div class="d-flex justify-content-between align-items-start mb-2">
+                        <div>
+                            <div class="fw-bold">${msg.user.name}</div>
+                            <div class="small text-muted">${msg.user.email}</div>
+                        </div>
+                        <div class="text-end">
+                            <span class="badge ${statusBadge}">${statusText}</span>
+                            <div class="small text-muted">${msg.timestamp}</div>
+                        </div>
+                    </div>
+                    <div class="mb-2">
+                        <strong>Subject:</strong> ${msg.subject}
+                    </div>
+                    <div class="small text-muted mb-3">
+                        ${msg.message}
+                    </div>
+                    <div class="d-flex gap-2">
+                        <button class="btn btn-primary btn-sm" onclick="replyToMessage('${msg.id}')"><i class="bi bi-reply me-1"></i>Reply</button>
+                        <button class="btn btn-outline-secondary btn-sm" onclick="markAsRead('${msg.id}')"><i class="bi bi-check me-1"></i>Mark Read</button>
+                        <button class="btn btn-outline-danger btn-sm" onclick="deleteMessage('${msg.id}')"><i class="bi bi-trash me-1"></i>Delete</button>
+                    </div>
+                </div>
+            </div>
+        `;
+        
+        messagesList.appendChild(messageItem);
+    });
+}
+
+function replyToMessage(messageId) {
+    const message = sampleMessages.find(msg => msg.id === messageId);
+    if (message) {
+        const reply = prompt(`Reply to ${message.user.name}:\n\nSubject: Re: ${message.subject}\n\nEnter your reply:`);
+        if (reply) {
+            showNotification(`Reply sent to ${message.user.name}`, 'success');
+            // Update message status to replied
+            message.status = 'replied';
+            populateMessages();
+        }
+    }
+}
+
+function markAsRead(messageId) {
+    const message = sampleMessages.find(msg => msg.id === messageId);
+    if (message) {
+        message.status = 'read';
+        showNotification('Message marked as read', 'success');
+        populateMessages();
+    }
+}
+
+function deleteMessage(messageId) {
+    const confirmed = confirm('Are you sure you want to delete this message?');
+    if (confirmed) {
+        const index = sampleMessages.findIndex(msg => msg.id === messageId);
+        if (index > -1) {
+            sampleMessages.splice(index, 1);
+            showNotification('Message deleted successfully', 'success');
+            populateMessages();
+        }
+    }
+}
+
+function markAllAsRead() {
+    sampleMessages.forEach(msg => {
+        if (msg.status === 'unread') {
+            msg.status = 'read';
+        }
+    });
+    showNotification('All messages marked as read', 'success');
+    populateMessages();
+}
+
+function viewConversation(messageId) {
+    const message = sampleMessages.find(msg => msg.id === messageId);
+    if (message) {
+        showNotification(`Opening conversation thread for ${message.user.name}`, 'info');
+        setTimeout(() => {
+            alert(`Conversation Thread:\n\n${message.user.name}: ${message.message}\n\nAdmin: Thank you for your feedback. We'll implement this feature in our next update.\n\n${message.user.name}: That's great! Looking forward to it.`);
+        }, 500);
+    }
+}
+
+function archiveMessage(messageId) {
+    const message = sampleMessages.find(msg => msg.id === messageId);
+    if (message) {
+        showNotification(`Message from ${message.user.name} archived`, 'info');
+    }
+}
+
+// System alerts management
+function clearAllAlerts() {
+    const alerts = document.querySelectorAll('.alert');
+    alerts.forEach(alert => {
+        alert.remove();
+    });
+    showNotification('All alerts cleared', 'success');
+}
+
+// Purchase management functions
+function viewPurchase(purchaseId) {
+    showNotification(`Loading purchase details for ${purchaseId}...`, 'info');
+    setTimeout(() => {
+        alert(`Purchase Details for ${purchaseId}:\n\n• Transaction ID\n• Payment Method\n• Billing Address\n• Invoice History\n• Usage Analytics`);
+    }, 500);
+}
+
+function editPurchase(purchaseId) {
+    showNotification(`Opening purchase editor for ${purchaseId}...`, 'info');
+    setTimeout(() => {
+        const action = confirm(`Edit purchase ${purchaseId}?\n\nOptions:\n• Modify dates\n• Change package\n• Update billing\n• Adjust pricing\n\nProceed?`);
+        if (action) {
+            showNotification(`Purchase ${purchaseId} updated successfully`, 'success');
+        }
+    }, 500);
+}
+
+// Initialize admin dashboard features
+document.addEventListener('DOMContentLoaded', function() {
+    if (window.location.pathname.includes('admin-dashboard.html')) {
+        // Populate messages on load
+        populateMessages();
+        
+        // Add filter functionality for users table
+        const userSearchFilter = document.getElementById('userSearchFilter');
+        const userDateFilter = document.getElementById('userDateFilter');
+        const userStatusFilter = document.getElementById('userStatusFilter');
+        
+        if (userSearchFilter && userDateFilter && userStatusFilter) {
+            [userSearchFilter, userDateFilter, userStatusFilter].forEach(filter => {
+                filter.addEventListener('change', applyUserFilters);
+                filter.addEventListener('input', applyUserFilters);
+            });
+        }
+        
+        // Add filter functionality for messages
+        const messageStatusFilter = document.getElementById('messageStatusFilter');
+        const messagePriorityFilter = document.getElementById('messagePriorityFilter');
+        const messageSearchFilter = document.getElementById('messageSearchFilter');
+        
+        if (messageStatusFilter && messagePriorityFilter && messageSearchFilter) {
+            [messageStatusFilter, messagePriorityFilter, messageSearchFilter].forEach(filter => {
+                filter.addEventListener('change', applyMessageFilters);
+                filter.addEventListener('input', applyMessageFilters);
+            });
+        }
+    }
+});
+
+function applyUserFilters() {
+    const searchValue = document.getElementById('userSearchFilter').value.toLowerCase();
+    const dateValue = document.getElementById('userDateFilter').value;
+    const statusValue = document.getElementById('userStatusFilter').value.toLowerCase();
+    
+    const rows = document.querySelectorAll('#usersTable tbody tr');
+    
+    rows.forEach(row => {
+        const userText = row.cells[1].textContent.toLowerCase();
+        const statusText = row.cells[3].textContent.toLowerCase();
+        const dateText = row.cells[2].textContent;
+        
+        let showRow = true;
+        
+        if (searchValue && !userText.includes(searchValue)) {
+            showRow = false;
+        }
+        
+        if (statusValue !== 'all') {
+            if (statusValue === 'subscribed' && statusText.includes('no subscription')) {
+                showRow = false;
+            } else if (statusValue === 'unsubscribed' && !statusText.includes('no subscription')) {
+                showRow = false;
+            }
+        }
+        
+        if (dateValue && !dateText.includes(dateValue.split('-')[0])) {
+            showRow = false;
+        }
+        
+        row.style.display = showRow ? '' : 'none';
+    });
+}
+
+function applyMessageFilters() {
+    const statusValue = document.getElementById('messageStatusFilter').value.toLowerCase();
+    const priorityValue = document.getElementById('messagePriorityFilter').value.toLowerCase();
+    const searchValue = document.getElementById('messageSearchFilter').value.toLowerCase();
+    
+    const messages = document.querySelectorAll('.message-item');
+    
+    messages.forEach(message => {
+        const messageText = message.textContent.toLowerCase();
+        const messageStatus = message.getAttribute('data-status');
+        
+        let showMessage = true;
+        
+        if (statusValue !== 'all' && messageStatus !== statusValue) {
+            showMessage = false;
+        }
+        
+        if (searchValue && !messageText.includes(searchValue)) {
+            showMessage = false;
+        }
+        
+        message.style.display = showMessage ? '' : 'none';
+    });
+}
+
 // === END ADMIN DASHBOARD FUNCTIONALITY ===
 
 // === USER DASHBOARD FUNCTIONALITY ===

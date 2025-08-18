@@ -274,32 +274,149 @@
                             <table class="table table-hover" id="purchaseTable">
                                 <thead>
                                     <tr>
-                                        <th class="border-0 small text-muted">User Details</th>
+                                        <th class="border-0 small text-muted">User Profile</th>
                                         <th class="border-0 small text-muted">Package</th>
-                                        <th class="border-0 small text-muted">Purchase Date</th>
-                                        <th class="border-0 small text-muted">Start Date</th>
-                                        <th class="border-0 small text-muted">End Date</th>
-                                        <th class="border-0 small text-muted">Duration</th>
+                                        <th class="border-0 small text-muted">Purchase Date & Time</th>
+                                        <th class="border-0 small text-muted">Validity Period</th>
                                         <th class="border-0 small text-muted">Status</th>
                                         <th class="border-0 small text-muted">Revenue</th>
                                         <th class="border-0 small text-muted">Actions</th>
                                     </tr>
                                 </thead>
-                                <tbody>
+                                <tbody id="purchaseTableBody">
+                                    <!-- Sample Purchase Data -->
                                     <tr>
-                                        <td colspan="9" class="border-0 text-center py-5">
-                                            <div class="text-muted">
-                                                <i class="bi bi-inbox display-4 mb-3"></i>
-                                                <h5 class="text-muted">No Purchase Data Available</h5>
-                                                <p class="mb-0">User purchases and subscriptions will appear here once customers start subscribing to your packages.</p>
-                                                <div class="mt-3">
-                                                    <button class="btn btn-outline-primary btn-sm me-2" onclick="refreshPurchaseData()">
-                                                        <i class="bi bi-arrow-clockwise me-1"></i>Refresh Data
-                                                    </button>
-                                                    <button class="btn btn-outline-secondary btn-sm" onclick="showNotification('Import feature coming soon!', 'info')">
-                                                        <i class="bi bi-upload me-1"></i>Import Data
-                                                    </button>
+                                        <td class="border-0">
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://via.placeholder.com/40x40/6366f1/ffffff?text=JD" alt="User" class="rounded-circle me-3" width="40" height="40">
+                                                <div>
+                                                    <div class="fw-bold">John Doe</div>
+                                                    <div class="small text-muted">john.doe@example.com</div>
+                                                    <div class="small text-muted">ID: USR001</div>
                                                 </div>
+                                            </div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold text-success">Pro Plan</div>
+                                            <div class="small text-muted">$2,499/month</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small fw-bold">Jan 15, 2025</div>
+                                            <div class="small text-muted">10:30:45 AM</div>
+                                            <div class="small text-muted">Transaction: TXN001</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">Start: Jan 15, 2025</div>
+                                            <div class="small">End: Feb 15, 2025</div>
+                                            <div class="small text-success fw-bold">30 days remaining</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <span class="badge bg-success">Active</span>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold text-success">$2,499</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-primary btn-sm" onclick="viewPurchase('PUR001')" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-outline-warning btn-sm" onclick="editPurchase('PUR001')" title="Edit">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm" onclick="cancelSubscription('PUR001')" title="Cancel">
+                                                    <i class="bi bi-x-circle"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border-0">
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://via.placeholder.com/40x40/10b981/ffffff?text=SM" alt="User" class="rounded-circle me-3" width="40" height="40">
+                                                <div>
+                                                    <div class="fw-bold">Sarah Miller</div>
+                                                    <div class="small text-muted">sarah.m@company.com</div>
+                                                    <div class="small text-muted">ID: USR002</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold text-warning">Enterprise Plan</div>
+                                            <div class="small text-muted">$4,999/month</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small fw-bold">Jan 14, 2025</div>
+                                            <div class="small text-muted">3:45:22 PM</div>
+                                            <div class="small text-muted">Transaction: TXN002</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">Start: Jan 14, 2025</div>
+                                            <div class="small">End: Mar 14, 2025</div>
+                                            <div class="small text-success fw-bold">58 days remaining</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <span class="badge bg-success">Active</span>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold text-success">$4,999</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-primary btn-sm" onclick="viewPurchase('PUR002')" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-outline-warning btn-sm" onclick="editPurchase('PUR002')" title="Edit">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-success btn-sm" onclick="renewSubscription('PUR002')" title="Renew">
+                                                    <i class="bi bi-arrow-repeat"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border-0">
+                                            <div class="d-flex align-items-center">
+                                                <img src="https://via.placeholder.com/40x40/ef4444/ffffff?text=RP" alt="User" class="rounded-circle me-3" width="40" height="40">
+                                                <div>
+                                                    <div class="fw-bold">Robert Park</div>
+                                                    <div class="small text-muted">robert.park@tech.com</div>
+                                                    <div class="small text-muted">ID: USR004</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold text-primary">Starter Plan</div>
+                                            <div class="small text-muted">$999/month</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small fw-bold">Dec 20, 2024</div>
+                                            <div class="small text-muted">9:15:30 AM</div>
+                                            <div class="small text-muted">Transaction: TXN003</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">Start: Dec 20, 2024</div>
+                                            <div class="small">End: Jan 20, 2025</div>
+                                            <div class="small text-danger fw-bold">Expired 2 days ago</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <span class="badge bg-danger">Expired</span>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold text-muted">$999</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-primary btn-sm" onclick="viewPurchase('PUR003')" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-outline-success btn-sm" onclick="renewSubscription('PUR003')" title="Renew">
+                                                    <i class="bi bi-arrow-repeat"></i>
+                                                </button>
+                                                <button class="btn btn-outline-info btn-sm" onclick="sendRenewalReminder('PUR003')" title="Send Reminder">
+                                                    <i class="bi bi-envelope"></i>
+                                                </button>
                                             </div>
                                         </td>
                                     </tr>
@@ -310,7 +427,7 @@
                         <!-- Pagination -->
                         <div class="d-flex justify-content-between align-items-center mt-4">
                             <div class="small text-muted">
-                                Showing 0 of 0 users
+                                Showing 3 of 3 purchases
                             </div>
                             <nav>
                                 <ul class="pagination pagination-sm mb-0">
@@ -424,18 +541,277 @@
                 </div>
             </div>
             
-            <!-- Management Tables -->
+            <!-- New User Registrations -->
             <div class="row g-4 mb-4">
-                <div class="col-lg-6">
+                <div class="col-12">
                     <div class="glass-card p-4">
                         <div class="d-flex justify-content-between align-items-center mb-4">
-                            <h5 class="fw-bold mb-0">Subscription Alerts</h5>
-                            <a href="#" class="btn btn-outline-primary btn-sm">View All</a>
+                            <h5 class="fw-bold mb-0"><i class="bi bi-person-plus me-2"></i>Recent User Registrations</h5>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-outline-success btn-sm" onclick="exportUserData()"><i class="bi bi-download me-1"></i>Export</button>
+                                <button class="btn btn-outline-primary btn-sm" onclick="refreshUserData()"><i class="bi bi-arrow-clockwise me-1"></i>Refresh</button>
+                            </div>
                         </div>
-                        <div class="text-center text-muted py-4">
-                            <i class="bi bi-bell display-4 mb-3"></i>
-                            <h6 class="text-muted">No Alerts</h6>
-                            <p class="small mb-0">Subscription alerts and notifications will appear here when there are issues or updates to track.</p>
+                        
+                        <!-- User Search and Filter -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <input type="text" class="form-control form-control-sm" id="userSearchFilter" placeholder="Search by name or email...">
+                            </div>
+                            <div class="col-md-3">
+                                <input type="date" class="form-control form-control-sm" id="userDateFilter" placeholder="Registration date">
+                            </div>
+                            <div class="col-md-3">
+                                <select class="form-select form-select-sm" id="userStatusFilter">
+                                    <option value="all">All Users</option>
+                                    <option value="subscribed">Subscribed</option>
+                                    <option value="unsubscribed">No Subscription</option>
+                                </select>
+                            </div>
+                            <div class="col-md-2">
+                                <button class="btn btn-primary btn-sm w-100" onclick="addNewUser()"><i class="bi bi-plus me-1"></i>Add User</button>
+                            </div>
+                        </div>
+                        
+                        <div class="table-responsive">
+                            <table class="table table-hover" id="usersTable">
+                                <thead>
+                                    <tr>
+                                        <th class="border-0 small text-muted">Profile</th>
+                                        <th class="border-0 small text-muted">User Details</th>
+                                        <th class="border-0 small text-muted">Registration Date</th>
+                                        <th class="border-0 small text-muted">Subscription Status</th>
+                                        <th class="border-0 small text-muted">Last Activity</th>
+                                        <th class="border-0 small text-muted">Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="usersTableBody">
+                                    <!-- Sample Data -->
+                                    <tr>
+                                        <td class="border-0">
+                                            <img src="https://via.placeholder.com/40x40/6366f1/ffffff?text=JD" alt="User" class="rounded-circle" width="40" height="40">
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold">John Doe</div>
+                                            <div class="small text-muted">john.doe@example.com</div>
+                                            <div class="small text-muted">ID: USR001</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">Jan 15, 2025</div>
+                                            <div class="small text-muted">10:30 AM</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <span class="badge bg-success">Pro Plan</span>
+                                            <div class="small text-muted mt-1">Expires: Feb 15, 2025</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">2 hours ago</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-primary btn-sm" onclick="viewUser('USR001')" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-outline-warning btn-sm" onclick="editUser('USR001')" title="Edit User">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm" onclick="deleteUser('USR001')" title="Delete User">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border-0">
+                                            <img src="https://via.placeholder.com/40x40/10b981/ffffff?text=SM" alt="User" class="rounded-circle" width="40" height="40">
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold">Sarah Miller</div>
+                                            <div class="small text-muted">sarah.m@company.com</div>
+                                            <div class="small text-muted">ID: USR002</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">Jan 14, 2025</div>
+                                            <div class="small text-muted">3:45 PM</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <span class="badge bg-warning">Enterprise</span>
+                                            <div class="small text-muted mt-1">Expires: Mar 14, 2025</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">1 day ago</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-primary btn-sm" onclick="viewUser('USR002')" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-outline-warning btn-sm" onclick="editUser('USR002')" title="Edit User">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm" onclick="deleteUser('USR002')" title="Delete User">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    <tr>
+                                        <td class="border-0">
+                                            <img src="https://via.placeholder.com/40x40/ef4444/ffffff?text=MJ" alt="User" class="rounded-circle" width="40" height="40">
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="fw-bold">Mike Johnson</div>
+                                            <div class="small text-muted">mike.j@startup.io</div>
+                                            <div class="small text-muted">ID: USR003</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">Jan 13, 2025</div>
+                                            <div class="small text-muted">11:20 AM</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <span class="badge bg-secondary">No Subscription</span>
+                                            <div class="small text-muted mt-1">Free Trial</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="small">3 days ago</div>
+                                        </td>
+                                        <td class="border-0">
+                                            <div class="btn-group" role="group">
+                                                <button class="btn btn-outline-primary btn-sm" onclick="viewUser('USR003')" title="View Details">
+                                                    <i class="bi bi-eye"></i>
+                                                </button>
+                                                <button class="btn btn-outline-warning btn-sm" onclick="editUser('USR003')" title="Edit User">
+                                                    <i class="bi bi-pencil"></i>
+                                                </button>
+                                                <button class="btn btn-outline-danger btn-sm" onclick="deleteUser('USR003')" title="Delete User">
+                                                    <i class="bi bi-trash"></i>
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                        
+                        <!-- Pagination -->
+                        <div class="d-flex justify-content-between align-items-center mt-4">
+                            <div class="small text-muted">
+                                Showing 3 of 3 users
+                            </div>
+                            <nav>
+                                <ul class="pagination pagination-sm mb-0">
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Previous</span>
+                                    </li>
+                                    <li class="page-item active">
+                                        <span class="page-link">1</span>
+                                    </li>
+                                    <li class="page-item disabled">
+                                        <span class="page-link">Next</span>
+                                    </li>
+                                </ul>
+                            </nav>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Messages & Support -->
+            <div class="row g-4 mb-4">
+                <div class="col-lg-8">
+                    <div class="glass-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-chat-dots me-2"></i>User Messages & Queries</h5>
+                            <div class="d-flex gap-2">
+                                <span class="badge bg-danger">3 New</span>
+                                <button class="btn btn-outline-primary btn-sm" onclick="markAllAsRead()"><i class="bi bi-check-all me-1"></i>Mark All Read</button>
+                            </div>
+                        </div>
+                        
+                        <!-- Message Filters -->
+                        <div class="row mb-4">
+                            <div class="col-md-4">
+                                <select class="form-select form-select-sm" id="messageStatusFilter">
+                                    <option value="all">All Messages</option>
+                                    <option value="unread">Unread</option>
+                                    <option value="read">Read</option>
+                                    <option value="replied">Replied</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <select class="form-select form-select-sm" id="messagePriorityFilter">
+                                    <option value="all">All Priority</option>
+                                    <option value="high">High Priority</option>
+                                    <option value="medium">Medium Priority</option>
+                                    <option value="low">Low Priority</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <input type="text" class="form-control form-control-sm" id="messageSearchFilter" placeholder="Search messages...">
+                            </div>
+                        </div>
+                        
+                        <div class="message-list" style="max-height: 400px; overflow-y: auto;" id="messagesList">
+                            <!-- Sample Messages will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="col-lg-4">
+                    <div class="glass-card p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold mb-0"><i class="bi bi-bell me-2"></i>System Alerts</h5>
+                            <button class="btn btn-outline-primary btn-sm" onclick="clearAllAlerts()">Clear All</button>
+                        </div>
+                        
+                        <!-- Alert Items -->
+                        <div class="alert alert-warning alert-dismissible fade show" role="alert">
+                            <i class="bi bi-exclamation-triangle me-2"></i>
+                            <strong>Payment Failed:</strong> User john.doe@example.com payment declined.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        
+                        <div class="alert alert-info alert-dismissible fade show" role="alert">
+                            <i class="bi bi-info-circle me-2"></i>
+                            <strong>New Registration:</strong> 3 new users registered today.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        
+                        <div class="alert alert-success alert-dismissible fade show" role="alert">
+                            <i class="bi bi-check-circle me-2"></i>
+                            <strong>Subscription Renewed:</strong> Enterprise plan renewed successfully.
+                            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                        </div>
+                        
+                        <!-- Quick Stats -->
+                        <div class="mt-4">
+                            <h6 class="fw-bold mb-3">Quick Stats</h6>
+                            <div class="row g-3">
+                                <div class="col-6">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <div class="fw-bold text-primary">12</div>
+                                        <div class="small text-muted">Unread Messages</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <div class="fw-bold text-success">8</div>
+                                        <div class="small text-muted">Resolved Today</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <div class="fw-bold text-warning">5</div>
+                                        <div class="small text-muted">High Priority</div>
+                                    </div>
+                                </div>
+                                <div class="col-6">
+                                    <div class="text-center p-3 bg-light rounded">
+                                        <div class="fw-bold text-info">2.3h</div>
+                                        <div class="small text-muted">Avg Response</div>
+                                    </div>
+                                </div>
+                            </div>
                         </div>
                     </div>
                 </div>

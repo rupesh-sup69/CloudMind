@@ -24,6 +24,13 @@
   --glass-bg: rgba(255, 255, 255, 0.9);
   --glass-border: rgba(255, 255, 255, 0.2);
   --glass-blur: blur(20px);
+  
+  /* Message and user management colors */
+  --message-unread: #fef3c7;
+  --message-read: #f3f4f6;
+  --message-replied: #d1fae5;
+  --user-active: #dcfce7;
+  --user-expired: #fee2e2;
 }
 
 /* Dark theme colors */
@@ -43,6 +50,110 @@
   
   --glass-bg: rgba(15, 23, 42, 0.9);
   --glass-border: rgba(255, 255, 255, 0.1);
+  
+  /* Dark theme message colors */
+  --message-unread: #451a03;
+  --message-read: #374151;
+  --message-replied: #064e3b;
+  --user-active: #064e3b;
+  --user-expired: #7f1d1d;
+}
+
+/* Message Management Styles */
+.message-item {
+  transition: all 0.3s ease;
+  border: 1px solid var(--border-primary) !important;
+}
+
+.message-item:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px var(--shadow-medium);
+}
+
+.message-item[data-status="unread"] {
+  background-color: var(--message-unread);
+  border-left: 4px solid #f59e0b !important;
+}
+
+.message-item[data-status="read"] {
+  background-color: var(--message-read);
+}
+
+.message-item[data-status="replied"] {
+  background-color: var(--message-replied);
+  border-left: 4px solid #10b981 !important;
+}
+
+/* User Profile Image Enhancements */
+.rounded-circle {
+  border: 2px solid var(--border-primary);
+  transition: all 0.3s ease;
+}
+
+.rounded-circle:hover {
+  transform: scale(1.1);
+  border-color: var(--brand-primary);
+}
+
+/* Enhanced Table Styles */
+.table-hover tbody tr:hover {
+  background-color: var(--bg-tertiary);
+  transform: scale(1.01);
+  transition: all 0.2s ease;
+}
+
+/* Status Badge Enhancements */
+.badge {
+  font-size: 0.75rem;
+  padding: 0.35em 0.65em;
+  border-radius: 0.375rem;
+}
+
+/* Enhanced Glass Cards */
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px var(--shadow-light);
+  transition: all 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 40px var(--shadow-medium);
+}
+
+/* Quick Stats Cards */
+.quick-stats-card {
+  background: linear-gradient(135deg, var(--bg-primary), var(--bg-secondary));
+  border-radius: 12px;
+  padding: 1rem;
+  transition: all 0.3s ease;
+}
+
+.quick-stats-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--shadow-medium);
+}
+
+/* Message List Scrollbar */
+.message-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.message-list::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+  border-radius: 3px;
+}
+
+.message-list::-webkit-scrollbar-thumb {
+  background: var(--brand-primary);
+  border-radius: 3px;
+}
+
+.message-list::-webkit-scrollbar-thumb:hover {
+  background: var(--brand-secondary);
 }
 
 /* Base Styles */
